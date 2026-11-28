@@ -31,3 +31,7 @@ git commit -m "Update RED portfolio"
 git push
 ```
 GitHub Pages will redeploy automatically.
+
+
+## Scroll animations
+The site includes lightweight Intersection Observer reveal animations, staggered service/process cards, hero text entrance motion, and `prefers-reduced-motion` support. No animation library is required.

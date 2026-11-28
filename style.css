@@ -212,3 +212,64 @@ h2 { font-size:clamp(46px,6vw,82px); line-height:.98; margin-bottom:0; }
   .contact-layout h2 { font-size:clamp(65px,16vw,95px); }
   .footer { flex-direction:column; gap:12px; }
 }
+
+
+/* ==========================================
+   RED. SCROLL REVEAL ANIMATIONS
+   ========================================== */
+html.js .reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 760ms cubic-bezier(.2,.7,.2,1),
+    transform 760ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+html.js .reveal-from-left {
+  transform: translate3d(-28px, 0, 0);
+}
+html.js .reveal-from-right {
+  transform: translate3d(28px, 0, 0);
+}
+html.js .reveal-from-left.is-visible,
+html.js .reveal-from-right.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+.hero-copy > * {
+  animation: heroTextReveal 780ms cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-copy > *:nth-child(1) { animation-delay: 80ms; }
+.hero-copy > *:nth-child(2) { animation-delay: 180ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 300ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 420ms; }
+@keyframes heroTextReveal {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.service-card {
+  transition:
+    background .25s ease,
+    transform .35s cubic-bezier(.2,.7,.2,1),
+    border-color .25s ease;
+}
+.service-card:hover { transform: translateY(-5px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js .reveal-on-scroll,
+  html.js .reveal-on-scroll.is-visible,
+  html.js .reveal-from-left,
+  html.js .reveal-from-right,
+  .hero-copy > *,
+  .hero-image img {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
